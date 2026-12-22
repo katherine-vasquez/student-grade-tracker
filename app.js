@@ -1,121 +1,135 @@
-let miNombre = "Katherine";
-let miEdad = 30;
-let misCalificaciones = [4.2, 5.0, 4.5, 5.0, 4.1];
-let soyPremiada = true;
+// Page behavior: reads the form, saves the students, and draws the table.
+const STORAGE_KEY = "student-grade-tracker";
 
-console.log (
-    miNombre,
-    miEdad,
-    misCalificaciones,
-    soyPremiada
-)
+const form = document.querySelector("#student-form");
+const formTitle = document.querySelector("#form-title");
+const nameInput = document.querySelector("#name");
+const gradesInput = document.querySelector("#grades");
+const errorMessage = document.querySelector("#error");
+const submitButton = document.querySelector("#submit");
+const cancelButton = document.querySelector("#cancel");
+const filterSelect = document.querySelector("#filter");
+const table = document.querySelector("#table");
+const rows = document.querySelector("#rows");
+const emptyMessage = document.querySelector("#empty");
+const summary = document.querySelector("#summary");
 
-function calcularPromedio(calificaciones) { 
-    let suma = 0; 
-    for (let i = 0; i < calificaciones.length; i++) {
-        suma = suma + calificaciones[i]  ;
-    }
-    return suma / calificaciones.length;
+let students = loadStudents();
+let editingId = null;
+
+function loadStudents() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
 }
 
-let miPromedio = calcularPromedio(misCalificaciones);
-
-
-console.log(miPromedio);
-
-console.log(
-    aprobo(miPromedio)
-);
-
-console.log(
-    anosParaGraduarse(miEdad)
-);
-
-function evaluarDesempeño(promedio) {
-
-    // Si promedio > 4.5
-    if (promedio > 4.5) {
-
-        console.log("¡Excelente desempeño!");
-
-    // Si promedio > 4.0
-    } else if (promedio > 4.0) {
-
-        console.log("Muy buen trabajo");
-
-    // Si promedio >= 3.0
-    } else if (promedio >= 3.0) {
-
-        console.log("Aprobado");
-
-    // Si promedio < 3.0
-    } else {
-
-        console.log("Requiere mejora");
-    }
+function saveStudents() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
 }
 
-evaluarDesempeño(miPromedio);
-
-function aprobo(promedio) {
-
-    if (promedio >= 3.0) {
-
-        return true;
-
-    } else {
-
-        return false;
-    }
+function resetForm() {
+  editingId = null;
+  form.reset();
+  errorMessage.textContent = "";
+  formTitle.textContent = "Add a student";
+  submitButton.textContent = "Add student";
+  cancelButton.hidden = true;
 }
 
-function anosParaGraduarse(edadActual) {
-
-    return 2026 + 4 - edadActual;
+function startEditing(student) {
+  editingId = student.id;
+  nameInput.value = student.name;
+  gradesInput.value = student.grades.join(", ");
+  errorMessage.textContent = "";
+  formTitle.textContent = `Edit ${student.name}`;
+  submitButton.textContent = "Save changes";
+  cancelButton.hidden = false;
+  nameInput.focus();
 }
 
-
-
-function mostrarCalificaciones(calificaciones) {
-
-    for (let i = 0; i < calificaciones.length; i++) {
-    
-    console.log(
-    "Corte " +
-    (i + 1) +
-    ": " +
-    calificaciones[i]
-);
-
-    }
+function removeStudent(student) {
+  if (!confirm(`Remove ${student.name}?`)) return;
+  students = students.filter((item) => item.id !== student.id);
+  if (editingId === student.id) resetForm();
+  saveStudents();
+  render();
 }
 
-mostrarCalificaciones(misCalificaciones);
-
-
-let estudiantes = [
-  { nombre: "Juan", calificaciones: [4.2, 4.5, 4.8, 4.0, 4.3] },
-  { nombre: "María", calificaciones: [3.5, 3.8, 3.9, 3.6, 3.7] },
-  { nombre: "Pedro", calificaciones: [4.7, 4.9, 4.8, 5.0, 4.6] }
-];
-
-function mostrarEstudiantes(estudiantes) {
-
-    for (let i = 0; i < estudiantes.length; i++) {
-
-        let estudiante = estudiantes[i];
-
-        let promedio = calcularPromedio(estudiante.calificaciones);
-
-        if (promedio > 4.0) {
-
-            console.log(
-                estudiante.nombre +
-                " - Promedio: " +
-                promedio.toFixed(2)
-            );
-        }
-    }
+function createCell(text, className) {
+  const cell = document.createElement("td");
+  cell.textContent = text;
+  if (className) cell.className = className;
+  return cell;
 }
- 
-mostrarEstudiantes(estudiantes);
+
+function createButton(text, label, onClick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "secondary";
+  button.textContent = text;
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function createRow(student) {
+  const average = calculateAverage(student.grades);
+  const row = document.createElement("tr");
+  const actions = createCell("", "actions");
+  actions.append(
+    createButton("Edit", `Edit ${student.name}`, () => startEditing(student)),
+    createButton("Remove", `Remove ${student.name}`, () => removeStudent(student)),
+  );
+  row.append(
+    createCell(student.name),
+    createCell(student.grades.join(", ")),
+    createCell(average.toFixed(2), "number"),
+    createCell(getPerformance(average), hasPassed(average) ? "passed" : "failed"),
+    actions,
+  );
+  return row;
+}
+
+function render() {
+  const visible = filterStudents(students, filterSelect.value);
+  const passed = filterStudents(students, "passed").length;
+
+  rows.replaceChildren(...visible.map(createRow));
+  table.hidden = visible.length === 0;
+  emptyMessage.hidden = visible.length > 0;
+  emptyMessage.textContent = students.length === 0 ? "No students yet. Add the first one." : "No students match this filter.";
+  summary.textContent = students.length === 0 ? "" : `${passed} of ${students.length} passed`;
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+
+  let grades;
+  try {
+    if (name === "") throw new Error("Enter the student's name.");
+    grades = parseGrades(gradesInput.value);
+  } catch (error) {
+    errorMessage.textContent = error.message;
+    return;
+  }
+
+  if (editingId === null) {
+    students.push({ id: Date.now(), name, grades });
+  } else {
+    students = students.map((student) => (student.id === editingId ? { ...student, name, grades } : student));
+  }
+
+  saveStudents();
+  resetForm();
+  render();
+  nameInput.focus();
+});
+
+cancelButton.addEventListener("click", resetForm);
+filterSelect.addEventListener("change", render);
+
+render();

@@ -1,12 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi proyecto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Record student grades and see averages and results.">
+  <title>Student Grade Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Probando JavaScript</h1>
-    <script src ="app.js"></script> 
+  <main>
+    <header>
+      <h1>Student Grade Tracker</h1>
+      <p>Record grades from 0 to 5 and see each student's average. A student passes with 3 or more.</p>
+    </header>
+
+    <form id="student-form" novalidate>
+      <h2 id="form-title">Add a student</h2>
+      <div class="fields">
+        <label>Name
+          <input id="name" type="text" maxlength="80" autocomplete="off">
+        </label>
+        <label>Grades
+          <input id="grades" type="text" placeholder="4.2, 3.8, 5" autocomplete="off" aria-describedby="error">
+        </label>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <button id="submit" type="submit">Add student</button>
+      <button id="cancel" type="button" class="secondary" hidden>Cancel</button>
+    </form>
+
+    <section aria-labelledby="students-title">
+      <div class="toolbar">
+        <h2 id="students-title">Students</h2>
+        <span id="summary" aria-live="polite"></span>
+        <label>Show
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="passed">Passed</option>
+            <option value="failed">Not passed</option>
+          </select>
+        </label>
+      </div>
+      <p id="empty" class="empty"></p>
+      <div class="table-wrapper">
+        <table id="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Grades</th>
+              <th class="number">Average</th>
+              <th>Result</th>
+              <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="grades.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

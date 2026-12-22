@@ -1,0 +1,9 @@
+{
+  "name": "student-grade-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Record student grades and see averages and results",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

@@ -1,0 +1,100 @@
+:root {
+  --text: #1d2a2f;
+  --muted: #56676e;
+  --line: #d5dee1;
+  --surface: #ffffff;
+  --background: #f2f6f6;
+  --accent: #0b6b61;
+  --danger: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h2 { margin: 0; font-size: 1.15rem; }
+header p { margin: 8px 0 24px; color: var(--muted); }
+
+form, section {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+label { font-size: 0.9rem; font-weight: 600; }
+
+input, select, button {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #8b9ba1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+select { margin-left: 6px; background: var(--surface); }
+
+button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary { background: var(--surface); color: var(--accent); }
+
+:focus-visible { outline: 3px solid #7cc4bb; outline-offset: 2px; }
+
+.error { min-height: 1.5em; margin: 8px 0; color: var(--danger); }
+.empty { margin: 20px 0 4px; color: var(--muted); }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.toolbar label { margin-left: auto; }
+#summary { color: var(--muted); }
+
+.table-wrapper { position: relative; overflow-x: auto; }
+table { width: 100%; margin-top: 12px; border-collapse: collapse; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-size: 0.85rem; }
+tbody tr:last-child td { border-bottom: 0; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+.passed { color: var(--accent); font-weight: 600; }
+.failed { color: var(--danger); font-weight: 600; }
+.actions { text-align: right; white-space: nowrap; }
+.actions button { margin-left: 6px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .fields { grid-template-columns: 1fr; }
+}

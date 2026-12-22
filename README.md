@@ -1,85 +1,39 @@
-# 📊 Calculadora de Estudiantes
+# Student Grade Tracker
 
-Este proyecto es una práctica de JavaScript donde se aplican conceptos fundamentales como variables, operadores, funciones, condicionales y bucles.
+A browser app to record student grades, calculate averages, and see who passed. Built with plain HTML, CSS, and JavaScript, with no dependencies.
 
-El objetivo es simular un sistema básico de cálculo de notas de estudiantes y análisis de rendimiento académico.
+![Student Grade Tracker with four students](./screenshots/students.png)
 
----
+## Features
 
-## 🚀 Funcionalidades
+- Add, edit, and remove students
+- Enter any number of grades for each student, on a 0 to 5 scale
+- See each student's average and result
+- Show all students, only those who passed, or only those who did not
+- Clear messages when a grade is missing or not valid
+- Data is saved in the browser
 
-✔ Definición de variables con tipos de datos  
-✔ Cálculo de promedio de calificaciones  
-✔ Verificación de aprobación del estudiante  
-✔ Cálculo de años para graduación  
-✔ Evaluación de desempeño académico con condicionales  
-✔ Recorrido de arrays con bucles (for)  
-✔ Filtrado de estudiantes con promedio alto  
+## Run it locally
 
----
+```bash
+git clone https://github.com/katherine-vasquez/calculadora-de-estudiantes.git
+cd calculadora-de-estudiantes
+```
 
-## 🧠 Tecnologías usadas
+Then open `index.html` in your browser. There is nothing to install.
 
-- JavaScript (ES6)
-- HTML básico
-- Consola del navegador (F12)
+## Tests
 
----
+The tests cover the grade rules. They need Node.js 20 or later:
 
-## 📂 Estructura del proyecto
+```bash
+npm test
+```
 
+## How it works
 
-calculadora-estudiantes/
-│
-├── index.html
-├── app.js
-└── README.md
+- `grades.js` has the rules: reading grades, averages, results, and filters.
+- `app.js` connects those rules to the page and saves the students in `localStorage`.
+- A student passes with an average of 3 or more.
 
-
----
-
-## ▶️ Cómo ejecutar el proyecto
-
-1. Abrir el archivo `index.html`
-2. Abrir la consola del navegador (F12 o Ctrl + Shift + I)
-3. Ver los resultados en consola
-
----
-
-## 📌 Ejemplo de salida en consola
-
-
-Mi promedio: 4.1
-¿Aprobé? true
-Me gradúo en: 2030
-
-Juan - Promedio: 4.36
-Pedro - Promedio: 4.80
-
-
----
-
-## 👩‍💻 Aprendizajes
-
-Este proyecto permite practicar:
-
-- Variables y tipos de datos
-- Funciones en JavaScript
-- Uso de parámetros y return
-- Condicionales (if / else if / else)
-- Bucles for
-- Manejo de arrays y objetos
-
----
-
-## 📍 Autor
-
-Katherine Vásquez  
-Proyecto académico de práctica en JavaScript
-
----
-
-## 🎯 Estado del proyecto
-
-✔ Completado  
-✔ Funcional
+The data stays in one browser. There are no accounts and no server.
