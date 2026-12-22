@@ -2,6 +2,8 @@
 
 A browser app to record student grades, calculate averages, and see who passed. Built with plain HTML, CSS, and JavaScript, with no dependencies.
 
+**Live app:** https://katherine-vasquez.github.io/student-grade-tracker/
+
 ![Student Grade Tracker with four students](./screenshots/students.png)
 
 ## Features
