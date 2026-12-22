@@ -16,8 +16,8 @@ A browser app to record student grades, calculate averages, and see who passed. 
 ## Run it locally
 
 ```bash
-git clone https://github.com/katherine-vasquez/calculadora-de-estudiantes.git
-cd calculadora-de-estudiantes
+git clone https://github.com/katherine-vasquez/student-grade-tracker.git
+cd student-grade-tracker
 ```
 
 Then open `index.html` in your browser. There is nothing to install.
